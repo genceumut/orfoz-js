@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>orfoz.js sprites</title>
+<style>
+  body { margin: 0; padding: 24px; font: 13px/1.4 ui-monospace, Menlo, monospace; background: #fafaf7; color: #173a33; }
+  h1 { font-size: 16px; margin: 0 0 4px; }
+  h2 { font-size: 13px; font-weight: normal; margin: 18px 0 8px; color: #4f655f; }
+  p { margin: 0 0 12px; color: #4f655f; }
+  .row { display: flex; flex-wrap: wrap; gap: 14px 18px; align-items: flex-end; }
+  figure { margin: 0; }
+  figcaption { margin-top: 4px; font-size: 12px; }
+  canvas { display: block; image-rendering: pixelated; }
+  .dark { background: #0f1d1a; color: #efe8dc; padding: 14px; }
+  .dark figcaption { color: #b9cbc5; }
+</style>
+</head>
+<body>
+<h1>orfoz.js sprite sheet</h1>
+<p>Development aid: every frame the widget paints at start-up, enlarged. Loads ../orfoz.js with data-debug.</p>
+<h2>Grouper (×6)</h2>
+<div id="fish" class="row"></div>
+<h2>Diver (×6)</h2>
+<div id="diver" class="row"></div>
+<h2>On a dark page (×4), with the light rim</h2>
+<div id="dark" class="row dark"></div>
+<h2>Actual size at the default data-scale of 2, light and dark page</h2>
+<div id="real" class="row"></div>
+<div id="realdark" class="row dark"></div>
+
+<script src="../orfoz.js" data-debug></script>
+<script>
+  const { sheet, FR } = Orfoz._.art();
+  Orfoz.destroy(); // only the art is needed here, not the game
+  const fins = ['kick up', 'kick mid', 'kick down'];
+  const arms = ['holding gun', 'aiming', 'unarmed'];
+  const tails = ['tail neutral', 'tail up', 'tail down', 'tail flee'];
+  const name = (i) =>
+    i < 9 ? `${fins[(i / 3) | 0]}, ${arms[i % 3]}` : i < 17 ? `${tails[((i - 9) / 2) | 0]}${(i - 9) % 2 ? ', mouth open' : ''}` : 'camera';
+  function add(target, i, k) {
+    const [sx, w, h] = FR[i];
+    const c = document.createElement('canvas');
+    c.width = w * k;
+    c.height = h * k;
+    const x = c.getContext('2d');
+    x.imageSmoothingEnabled = false;
+    x.drawImage(sheet, sx, 0, w, h, 0, 0, w * k, h * k);
+    const fig = document.createElement('figure');
+    const cap = document.createElement('figcaption');
+    cap.textContent = `${i}: ${name(i)}`;
+    fig.append(c, cap);
+    target.append(fig);
+  }
+  for (let i = 9; i < 17; i++) add(document.getElementById('fish'), i, 6);
+  for (let i = 0; i < 9; i++) add(document.getElementById('diver'), i, 6);
+  add(document.getElementById('diver'), 17, 6);
+  for (const i of [9, 10, 15, 0, 4, 2]) add(document.getElementById('dark'), i, 4);
+  for (const id of ['real', 'realdark']) for (const i of [9, 11, 10, 0, 4, 6, 2]) add(document.getElementById(id), i, 2);
+</script>
+</body>
+</html>

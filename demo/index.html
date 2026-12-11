@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>orfoz.js demo · Mavi Kaya, product designer</title>
+<style>
+  :root { --bg: #fbf8f2; --ink: #1d2b28; --muted: #5d6f6a; --line: #e4ddd0; --card: #fff; --accent: #b04a2a; }
+  .dark { --bg: #0f1b19; --ink: #e9e3d8; --muted: #9fb2ac; --line: #26403a; --card: #162623; --accent: #e08a5f; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 Georgia, "Times New Roman", serif; }
+  header, main, footer { max-width: 920px; margin: 0 auto; padding: 0 28px; }
+  header { padding-top: 56px; display: flex; gap: 28px; align-items: center; }
+  header img { width: 120px; height: 120px; border-radius: 50%; }
+  h1 { font-size: 40px; line-height: 1.1; margin: 0 0 6px; }
+  h2 { font-size: 26px; margin: 56px 0 16px; }
+  nav a, a { color: var(--accent); }
+  nav { display: flex; gap: 18px; margin-top: 10px; font: 15px/1.4 system-ui, sans-serif; }
+  .lede { color: var(--muted); margin: 0; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 22px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  .card img { display: block; width: 100%; height: 150px; object-fit: cover; }
+  .card div { padding: 14px 16px 18px; }
+  .card h3 { margin: 0 0 6px; font-size: 19px; }
+  .card p { margin: 0; color: var(--muted); font-size: 15px; }
+  figure { margin: 36px 0; }
+  figure img { width: 100%; height: 260px; object-fit: cover; border-radius: 10px; display: block; }
+  figcaption { color: var(--muted); font-size: 14px; margin-top: 8px; }
+  blockquote { margin: 36px 0; padding: 18px 24px; border-left: 4px solid var(--accent); background: var(--card); font-size: 20px; }
+  pre { background: #10211e; color: #d7efe6; padding: 18px 20px; border-radius: 10px; overflow: auto; font-size: 14px; }
+  form { display: grid; gap: 14px; max-width: 560px; font: 15px/1.4 system-ui, sans-serif; }
+  label { display: grid; gap: 6px; }
+  input, textarea, select { font: inherit; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--ink); }
+  textarea { min-height: 110px; }
+  button { font: 600 15px/1 system-ui, sans-serif; padding: 11px 16px; border-radius: 8px; border: 1px solid var(--ink); background: var(--ink); color: var(--bg); cursor: pointer; }
+  .row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  footer { padding-top: 40px; padding-bottom: 240px; color: var(--muted); font-size: 15px; }
+  /* demo controls, bottom left (the widget's HUD sits bottom right) */
+  #bench { position: fixed; left: 14px; bottom: 14px; z-index: 50; width: 310px; padding: 10px 12px; border-radius: 10px;
+    background: rgba(255,255,255,.94); color: #1d2b28; border: 1px solid #d8d0c2; box-shadow: 0 6px 24px rgba(0,0,0,.12);
+    font: 12px/1.45 ui-monospace, Menlo, monospace; }
+  #bench b { font-size: 12px; }
+  #bench .row { gap: 6px; margin-top: 6px; }
+  #bench button { font: 12px/1 ui-monospace, Menlo, monospace; padding: 5px 7px; border-radius: 5px; }
+  #bench select, #bench input { font: 12px ui-monospace, Menlo, monospace; padding: 2px 4px; }
+  #log { margin-top: 6px; height: 92px; overflow: auto; background: #f3efe6; border-radius: 6px; padding: 4px 6px; white-space: pre-wrap; }
+</style>
+</head>
+<body>
+<header>
+  <img data-art="avatar" alt="Mavi Kaya">
+  <div>
+    <h1>Mavi Kaya</h1>
+    <p class="lede">Product designer in Istanbul. Weekend freediver, careful photographer of fish that never get caught.</p>
+    <nav><a href="#work">Work</a><a href="#writing">Writing</a><a href="#contact">Contact</a><a href="https://orfoz.co">orfoz.co</a></nav>
+  </div>
+</header>
+
+<main>
+  <section id="work">
+    <h2>Selected work</h2>
+    <div class="grid">
+      <article class="card"><img data-art="reef" alt=""><div><h3>Tide tables, redesigned</h3><p>A calmer way to read the sea before a dive: one screen, no jargon.</p></div></article>
+      <article class="card"><img data-art="rocks" alt=""><div><h3>Harbour booking</h3><p>Small marinas, fewer phone calls. Reservations in three taps.</p></div></article>
+      <article class="card"><img data-art="sun" alt=""><div><h3>Field notes app</h3><p>Offline notebook for marine volunteers who count fish along a transect.</p></div></article>
+      <article class="card"><img data-art="kelp" alt=""><div><h3>Ferry timetable</h3><p>Every pier on the Bosphorus, with live delays and quiet design.</p></div></article>
+      <article class="card"><img data-art="deep" alt=""><div><h3>Dive log</h3><p>Depth, time and visibility, kept beautifully and privately.</p></div></article>
+      <article class="card"><img data-art="sand" alt=""><div><h3>Reef map</h3><p>An open map of rocky reefs where groupers still hold their caves.</p></div></article>
+    </div>
+  </section>
+
+  <section id="writing">
+    <h2>Writing</h2>
+    <p>Most of my work is about patience. A good interface waits for you, the way a grouper waits at the mouth of its cave: it watches, it decides, and only then does it come closer. Interfaces that chase you get ignored; the ones that wait get trusted.</p>
+    <p>I spend summers on the Aegean coast, where the water is clear and the rocks drop away quickly. The fish there know divers. They read your speed and your breath. Move fast and they are gone; hang still for a while and the curious ones come to look at you.</p>
+    <figure>
+      <img data-art="wide" alt="Rocky reef in blue water">
+      <figcaption>A rocky reef at twelve metres. Every crack is somebody's home.</figcaption>
+    </figure>
+    <p>Design reviews are similar. If you rush in with a solution, people defend their old one. If you stay quiet and look, the problem eventually swims out on its own and shows you where it lives.</p>
+    <blockquote>"The best photograph of a fish is the one where it is still alive afterwards."</blockquote>
+    <p>Here is the tiny helper I use to keep animation polite on the web:</p>
+    <pre><code>const calm = matchMedia('(prefers-reduced-motion: reduce)');
+if (!calm.matches) startTheShow();
+// motion is a guest on someone else's screen</code></pre>
+    <p>On long projects I keep a diary of what changed and why. Re-reading it a year later is humbling: half the decisions that felt brave were simply late, and half the ones that felt small turned out to matter most. The diary is boring to write and priceless to read.</p>
+    <p>Typography matters more than colour. A page with good rhythm survives any palette; a page with bad rhythm cannot be saved by a gradient. I start every project in black and white, with real content, at the real size.</p>
+    <p>Accessibility is not a feature, it is the floor. Keyboard first, then pointer, then touch. If something only works with a mouse, it does not really work.</p>
+    <p>And finally: leave room. Margins, pauses, empty states. The sea is mostly water, and that is what makes the fish visible.</p>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <p>Typing here must not fire the speargun. Try <kbd>z</kbd> in every field.</p>
+    <form onsubmit="event.preventDefault(); this.querySelector('output').value = 'Sent (not really).';">
+      <label>Name <input name="name" placeholder="Zeynep"></label>
+      <label>Message <textarea name="message" placeholder="Zıpkın, zargana, zeytin…"></textarea></label>
+      <label>Topic <select name="topic"><option>Zero-waste diving</option><option>Zoning of marine reserves</option><option>Something else</option></select></label>
+      <div contenteditable="true" style="padding:10px 12px;border:1px dashed var(--line);border-radius:8px">Editable note: z z z</div>
+      <div class="row"><button type="submit">Send</button><output></output></div>
+    </form>
+    <p class="row" style="margin-top:28px"><button type="button" id="count">Clicked 0 times</button> <a href="#work">Back to work</a> <a href="https://example.com" target="_blank" rel="noopener">An outside link</a></p>
+  </section>
+</main>
+<footer>© 2026 Mavi Kaya (a made-up person). This page exists to test orfoz.js.</footer>
+
+<div id="bench">
+  <b>orfoz.js bench</b> <span id="ver"></span>
+  <div class="row">
+    lang <select id="q-lang"><option>auto</option><option>tr</option><option>en</option></select>
+    <label><input type="checkbox" id="q-min"> min</label>
+    <label><input type="checkbox" id="q-debug"> debug</label>
+    <label><input type="checkbox" id="q-info" checked> info url</label>
+  </div>
+  <div class="row">
+    <button data-api="enable">enable</button><button data-api="disable">disable</button><button data-api="destroy">destroy</button>
+  </div>
+  <div class="row">
+    <button id="reset">reset storage</button><button id="dark">dark page</button>
+  </div>
+  <div id="log"></div>
+</div>
+
+<script>
+  // Inline art for the fake portfolio: no network requests.
+  const ART = {
+    avatar: '<rect width="120" height="120" fill="#2f6f8f"/><circle cx="60" cy="48" r="22" fill="#f1c7a4"/><rect x="26" y="76" width="68" height="60" rx="30" fill="#173a33"/>',
+    reef: '<rect width="400" height="150" fill="#2b7ea1"/><path d="M0 120 Q60 80 120 115 T240 105 T400 110 V150 H0Z" fill="#c9a86b"/><circle cx="300" cy="60" r="9" fill="#bfe9f7" opacity=".6"/>',
+    rocks: '<rect width="400" height="150" fill="#1f5f7a"/><path d="M0 150 L50 90 L110 120 L170 70 L250 130 L330 85 L400 120 V150Z" fill="#3b3f43"/>',
+    sun: '<rect width="400" height="150" fill="#7cc3d6"/><circle cx="320" cy="40" r="26" fill="#fbe7a1"/><path d="M0 100 Q100 85 200 100 T400 100 V150 H0Z" fill="#2b7ea1"/>',
+    kelp: '<rect width="400" height="150" fill="#16485a"/><path d="M60 150 C40 110 80 80 60 30 M120 150 C140 100 100 70 130 20 M300 150 C280 100 320 70 300 25" stroke="#4f8a3f" stroke-width="8" fill="none"/>',
+    deep: '<rect width="400" height="150" fill="#0d2b3a"/><circle cx="80" cy="40" r="3" fill="#9fd9ee"/><circle cx="90" cy="70" r="2" fill="#9fd9ee"/><circle cx="84" cy="100" r="4" fill="#9fd9ee"/>',
+    sand: '<rect width="400" height="150" fill="#3a8fb0"/><path d="M0 110 Q200 70 400 110 V150 H0Z" fill="#e0c98f"/>',
+    wide: '<rect width="900" height="260" fill="#1d6f8f"/><path d="M0 260 L90 150 L180 200 L300 110 L420 210 L560 140 L700 220 L800 160 L900 200 V260Z" fill="#2f3438"/><path d="M0 40 Q450 10 900 40" stroke="#bfe9f7" stroke-width="3" fill="none" opacity=".5"/>',
+  };
+  for (const img of document.querySelectorAll('img[data-art]')) {
+    const body = ART[img.dataset.art], [w, h] = img.dataset.art === 'avatar' ? [120, 120] : img.dataset.art === 'wide' ? [900, 260] : [400, 150];
+    img.src = 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid slice">${body}</svg>`);
+  }
+
+  // Bench: query parameters pick the build and attributes; the page reloads on change.
+  const q = new URLSearchParams(location.search);
+  const $ = (id) => document.getElementById(id);
+  $('q-lang').value = q.get('lang') || 'auto';
+  $('q-min').checked = q.get('min') === '1';
+  $('q-debug').checked = q.get('debug') === '1';
+  $('q-info').checked = q.get('info') !== '0';
+  for (const id of ['q-lang', 'q-min', 'q-debug', 'q-info']) {
+    $(id).addEventListener('change', () => {
+      const n = new URLSearchParams();
+      if ($('q-lang').value !== 'auto') n.set('lang', $('q-lang').value);
+      if ($('q-min').checked) n.set('min', '1');
+      if ($('q-debug').checked) n.set('debug', '1');
+      if (!$('q-info').checked) n.set('info', '0');
+      location.search = n.toString();
+    });
+  }
+  const log = (msg) => { $('log').textContent = `${new Date().toLocaleTimeString()} ${msg}\n` + $('log').textContent; };
+  for (const name of ['fire', 'hit', 'release', 'learn_more', 'photo', 'disable', 'enable'])
+    addEventListener('orfoz:' + name, (e) => log(`orfoz:${name} ${JSON.stringify(e.detail)}`));
+  for (const b of document.querySelectorAll('[data-api]'))
+    b.addEventListener('click', () => { window.Orfoz && window.Orfoz[b.dataset.api](); log(`Orfoz.${b.dataset.api}()`); });
+  $('reset').addEventListener('click', () => {
+    for (const k of ['orfoz:disabled']) localStorage.removeItem(k);
+    for (const k of ['orfoz:unarmed', 'orfoz:photo']) sessionStorage.removeItem(k);
+    log('storage cleared, reloading'); setTimeout(() => location.reload(), 300);
+  });
+  $('dark').addEventListener('click', () => document.documentElement.classList.toggle('dark'));
+  let clicks = 0;
+  $('count').addEventListener('click', () => ($('count').textContent = `Clicked ${++clicks} times`));
+
+  const s = document.createElement('script');
+  s.src = q.get('min') === '1' ? '../orfoz.min.js' : '../orfoz.js';
+  if (q.get('lang')) s.dataset.lang = q.get('lang');
+  if (q.get('info') !== '0') s.dataset.infoUrl = 'https://orfoz.co';
+  if (q.get('debug') === '1') s.dataset.debug = '';
+  s.onload = () => { $('ver').textContent = `v${window.Orfoz && window.Orfoz.version} (${q.get('min') === '1' ? 'min' : 'source'})`; };
+  document.head.appendChild(s);
+</script>
+</body>
+</html>
