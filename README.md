@@ -9,7 +9,7 @@ One file with no dependencies and no asset files: every sprite is a small text g
 ## Install
 
 ```html
-<script src="https://cdn.jsdelivr.net/gh/genceumut/orfoz-js@v0.1.0/orfoz.min.js" data-info-url="https://orfoz.co" defer></script>
+<script src="https://cdn.jsdelivr.net/gh/genceumut/orfoz-js@v0.1.1/orfoz.min.js" data-info-url="https://orfoz.co" defer></script>
 ```
 
 That is the whole setup. The tag can go in `<head>` or at the end of `<body>`.
@@ -17,7 +17,7 @@ That is the whole setup. The tag can go in `<head>` or at the end of `<body>`.
 ## How it plays
 
 - **Move the mouse.** The diver follows, slower and softer than a desktop cat.
-- **Breathe.** Breath drains in about 27 seconds underwater. The top 48 px of the window is the surface, where it refills in about 3 seconds. At zero the diver swims up on their own and ignores the cursor until their lungs are full.
+- **Breathe.** Breath lasts about 30 seconds underwater. The top 48 px of the window is the surface, marked by a wavy waterline that turns solid as the diver gets close or runs low on breath; there it refills in about 3 seconds. At zero the diver swims up on their own and ignores the cursor until their lungs are full.
 - **Z fires the speargun.** The range is about 260 px and reloading takes 1.5 seconds. Every shot also costs breath.
 - **The grouper:**
   - it wanders the page;
@@ -51,7 +51,7 @@ orfoz.js creates nothing at all when:
 Orfoz.enable();   // show the game again after ✕ or disable(), and forget that choice
 Orfoz.disable();  // same as ✕: hide the game, remember it, keep the small icon
 Orfoz.destroy();  // remove every element, style and listener for this page view
-Orfoz.version;    // "0.1.0"
+Orfoz.version;    // "0.1.1"
 ```
 
 ## Events

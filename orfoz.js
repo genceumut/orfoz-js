@@ -1,5 +1,5 @@
 /*!
- * orfoz.js v0.1.0 · https://github.com/genceumut/orfoz-js · MIT License
+ * orfoz.js v0.1.1 · https://github.com/genceumut/orfoz-js · MIT License
  *
  * A pixel-art spearfishing diver follows the cursor and a dusky grouper
  * (orfoz) swims around the page. The only way to get a shot is patience: the
@@ -17,7 +17,7 @@
   const doc = document;
   const { min, max, round, floor, abs, hypot, sin, cos, atan2, random, PI } = Math;
 
-  const VERSION = '0.1.0';
+  const VERSION = '0.1.1';
 
   // ------------------------------------------------------------------ config
   // currentScript is only set while this file is first evaluated.
@@ -83,7 +83,7 @@
   const ARRIVE = 110; // slow down inside this radius
   const STILL = 10; // "nearly still" below this speed
   const FAST = 65; // "fast" above this speed: scares the grouper
-  const DRAIN = 100 / 27.5; // breath per second underwater
+  const DRAIN = 100 / 30; // breath per second underwater: 30 s on one breath
   const REFILL = 100 / 3; // breath per second at the surface
   const SHOT_COST = 8;
   const SPEAR_V = 800;
@@ -968,10 +968,16 @@ kkkkkkkkkkkk
     const d = S.d, f = S.f, sp = S.sp;
     ctx.clearRect(0, 0, S.W, S.H);
 
-    if (S.surfA > 0.02) {
-      ctx.fillStyle = `rgba(170,220,240,${(0.8 * S.surfA).toFixed(3)})`;
+    {
+      // The waterline is always faintly there, so the way up is never a guess; it turns solid near the
+      // surface and when breath runs low. A light and a dark row keep it visible on light and dark pages.
       const h = max(1, SC / 2);
-      for (let x = 0; x < S.W; x += 2 * SC) ctx.fillRect(x, WL + round(sin(x / 26 + S.t * 2.2) * 1.6) * h, 2 * SC, h);
+      ctx.globalAlpha = S.surfA;
+      for (const [c, dy, th] of [['#e6f6fd', -h, h], ['#3a86b0', 0, 2 * h]]) {
+        ctx.fillStyle = c;
+        for (let x = 0; x < S.W; x += 2 * SC) ctx.fillRect(x, WL + dy + round(sin(x / 26 + S.t * 2.2) * 1.6) * h, 2 * SC, th);
+      }
+      ctx.globalAlpha = 1;
     }
 
     for (const b of S.bub) {
@@ -1083,8 +1089,8 @@ kkkkkkkkkkkk
       return b.y > WL + 4;
     });
     S.inSight = sight();
-    const up = S.d.y < ZONE + 40 || S.d.mode !== FREE;
-    S.surfA += ((up ? 1 : 0) - S.surfA) * min(1, dt * 4);
+    const up = S.d.y < ZONE + 40 || S.d.mode !== FREE || S.d.breath < 30;
+    S.surfA += ((up ? 1 : 0.3) - S.surfA) * min(1, dt * 4);
     S.dirty = false;
   }
 
