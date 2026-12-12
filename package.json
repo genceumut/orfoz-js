@@ -1,6 +1,6 @@
 {
   "name": "orfoz-js",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "private": true,
   "description": "A pixel-art diver follows your cursor and a dusky grouper swims by. One script tag, no dependencies. Hitting the grouper explains why it is protected.",
   "license": "MIT",

@@ -9,7 +9,7 @@ One file with no dependencies and no asset files: every sprite is a small text g
 ## Install
 
 ```html
-<script src="https://cdn.jsdelivr.net/gh/genceumut/orfoz-js@v0.1.1/orfoz.min.js" data-info-url="https://orfoz.co" defer></script>
+<script src="https://cdn.jsdelivr.net/gh/genceumut/orfoz-js@v0.1.2/orfoz.min.js" data-info-url="https://orfoz.co" defer></script>
 ```
 
 That is the whole setup. The tag can go in `<head>` or at the end of `<body>`.
@@ -51,7 +51,7 @@ orfoz.js creates nothing at all when:
 Orfoz.enable();   // show the game again after ✕ or disable(), and forget that choice
 Orfoz.disable();  // same as ✕: hide the game, remember it, keep the small icon
 Orfoz.destroy();  // remove every element, style and listener for this page view
-Orfoz.version;    // "0.1.1"
+Orfoz.version;    // "0.1.2"
 ```
 
 ## Events

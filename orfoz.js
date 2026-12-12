@@ -1,5 +1,5 @@
 /*!
- * orfoz.js v0.1.1 · https://github.com/genceumut/orfoz-js · MIT License
+ * orfoz.js v0.1.2 · https://github.com/genceumut/orfoz-js · MIT License
  *
  * A pixel-art spearfishing diver follows the cursor and a dusky grouper
  * (orfoz) swims around the page. The only way to get a shot is patience: the
@@ -17,7 +17,7 @@
   const doc = document;
   const { min, max, round, floor, abs, hypot, sin, cos, atan2, random, PI } = Math;
 
-  const VERSION = '0.1.1';
+  const VERSION = '0.1.2';
 
   // ------------------------------------------------------------------ config
   // currentScript is only set while this file is first evaluated.
@@ -1063,11 +1063,17 @@ kkkkkkkkkkkk
   }
 
   // ------------------------------------------------------------------- loop
+  // The world is the size of the viewport and the canvas is pinned to it in CSS pixels, so the two always
+  // agree. The canvas itself is not measured: around a tab switch, Safari once reported its default
+  // 300 x 150 before its CSS size applied, and that small world was stretched across the whole page.
   function size() {
     if (!cv) return;
-    const r = min(2, window.devicePixelRatio || 1);
-    S.W = cv.clientWidth || window.innerWidth;
-    S.H = cv.clientHeight || window.innerHeight;
+    const r = min(2, window.devicePixelRatio || 1), v = doc.scrollingElement || doc.documentElement;
+    const fit = (c, n) => (c > n - 40 ? c : n); // c may fall short of n by a scroll bar, no more
+    S.W = fit(v.clientWidth, window.innerWidth);
+    S.H = fit(v.clientHeight, window.innerHeight);
+    cv.style.width = S.W + 'px';
+    cv.style.height = S.H + 'px';
     cv.width = round(S.W * r);
     cv.height = round(S.H * r);
     ctx.setTransform(r, 0, 0, r, 0, 0);
@@ -1163,7 +1169,8 @@ kkkkkkkkkkkk
     S.photoDone = store('s', 'orfoz:photo') === '1';
     on(window, 'mousemove', (e) => ((S.mx = e.clientX), (S.my = e.clientY)), { passive: true });
     on(window, 'keydown', onKey);
-    on(doc, 'visibilitychange', () => (doc.hidden ? stopLoop() : startLoop()));
+    // a tab that comes back may have missed a resize while it was hidden
+    on(doc, 'visibilitychange', () => (doc.hidden ? stopLoop() : (onResize(), startLoop())));
     on(window, 'scroll', () => (S.dirty = true), { passive: true, capture: true });
     on(doc, 'focusin', (e) => {
       if (S.card && card && !card.dlg.contains(e.target)) card.btn.focus({ preventScroll: true });
